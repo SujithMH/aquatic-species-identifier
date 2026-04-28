@@ -1,0 +1,20 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+agentic-venv/
+
+# Data dumps / generated artifacts
+data/
+*.cache
+
+# IDE metadata
+.vscode/
+.idea/
+
+# OS junk
+Thumbs.db
+.DS_Store

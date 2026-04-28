@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aquatic Animal Identifier</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg-start: #0b1020;
+      --bg-mid: #102a43;
+      --bg-end: #0ea5a8;
+      --surface: #f8fbff;
+      --surface-soft: #eef6ff;
+      --text-strong: #0f172a;
+      --text-muted: #475569;
+      --primary: #0ea5a8;
+      --primary-dark: #0284c7;
+      --accent: #14b8a6;
+      --border: #bfdbfe;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 45%, var(--bg-end) 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .container {
+      max-width: 500px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(2, 6, 23, 0.35);
+      padding: 2.5rem;
+      animation: slideUp 0.5s ease-out;
+    }
+    
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    h2 {
+      color: var(--text-strong);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    
+    .upload-area {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      background: var(--surface-soft);
+      margin-bottom: 1.5rem;
+    }
+    
+    .upload-area:hover {
+      border-color: var(--primary);
+      background: #e0f2fe;
+    }
+    
+    input[type="file"] {
+      display: none;
+    }
+    
+    .file-label {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(14, 165, 168, 0.35);
+    }
+    
+    .file-label:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(14, 165, 168, 0.55);
+    }
+    
+    .file-label:active {
+      transform: translateY(0);
+    }
+    
+    .file-name {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    img {
+      max-width: 100%;
+      max-height: 300px;
+      display: block;
+      margin: 1.5rem auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      object-fit: contain;
+    }
+    
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(14, 165, 168, 0.35);
+      margin-top: 1rem;
+    }
+    
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(14, 165, 168, 0.55);
+    }
+    
+    button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .results {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #ecfeff 0%, #e0f2fe 100%);
+      border-radius: 12px;
+      border-left: 4px solid var(--primary-dark);
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    
+    .result-item {
+      margin: 12px 0;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(14, 165, 168, 0.18);
+    }
+    
+    .result-item:last-child {
+      border-bottom: none;
+    }
+    
+    .result-label {
+      font-weight: 600;
+      color: var(--text-strong);
+      display: inline-block;
+      min-width: 120px;
+    }
+    
+    .result-value {
+      color: var(--text-muted);
+    }
+    
+    .scientific-name {
+      font-style: italic;
+      color: var(--primary-dark);
+    }
+    
+    .confidence {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      display: inline-block;
+      padding: 4px 12px;
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+    
+    .loading {
+      text-align: center;
+      color: var(--primary-dark);
+      font-weight: 600;
+      padding: 2rem;
+    }
+    
+    .error {
+      color: var(--error);
+      text-align: center;
+      padding: 1rem;
+      background: var(--error-bg);
+      border-radius: 8px;
+      border-left: 4px solid var(--error);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Aquatic Animal Identifier</h2>
+    <p class="subtitle">Upload an image to identify the aquatic species</p>
+    
+    <form id="uploadForm">
+      <div class="upload-area">
+        <label for="fileInput" class="file-label">Choose Image</label>
+        <input type="file" id="fileInput" name="file" accept="image/*" required />
+        <div class="file-name" id="fileName"></div>
+      </div>
+      
+      <img id="preview" style="display:none;" />
+      
+      <button type="submit" id="submitBtn">Identify Species</button>
+    </form>
+    
+    <div id="results" style="display:none;"></div>
+  </div>
+  
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const preview = document.getElementById('preview');
+    const form = document.getElementById('uploadForm');
+    const resultsDiv = document.getElementById('results');
+    const fileNameDiv = document.getElementById('fileName');
+    const submitBtn = document.getElementById('submitBtn');
+
+    fileInput.addEventListener('change', function () {
+      const file = fileInput.files[0];
+      if (file) {
+        fileNameDiv.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      } else {
+        preview.style.display = 'none';
+        fileNameDiv.textContent = '';
+      }
+      resultsDiv.style.display = 'none';
+    });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Identifying...';
+      resultsDiv.style.display = 'block';
+      resultsDiv.innerHTML = '<div class="loading">🔍 Analyzing image...</div>';
+      
+      const file = fileInput.files[0];
+      if (!file) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Identify Species';
+        return;
+      }
+      
+      const formData = new FormData();
+      formData.append('file', file);
+      
+      try {
+        const response = await fetch('http://localhost:8000/upload', {
+          method: 'POST',
+          body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          resultsDiv.innerHTML = `
+            <div class="result-item">
+              <span class="result-label">Species:</span>
+              <span class="result-value">${data.species}</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Scientific Name:</span>
+              <span class="result-value scientific-name">${data.scientific_name || 'N/A'}</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Type:</span>
+              <span class="result-value">${data.type}</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Habitat:</span>
+              <span class="result-value">${data.habitat || 'N/A'}</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Confidence:</span>
+              <span class="confidence">${data.confidence}%</span>
+            </div>
+          `;
+        } else {
+          resultsDiv.innerHTML = `<div class="error">Error: ${data.detail || 'Classification failed'}</div>`;
+        }
+      } catch (err) {
+        resultsDiv.innerHTML = '<div class="error">Network error. Please check if the server is running.</div>';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Identify Species';
+      }
+    });
+  </script>
+</body>
+</html>

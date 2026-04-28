@@ -1,0 +1,138 @@
+[
+  {
+    "name": "Black Sea Sprat",
+    "scientific_name": "Sprattus sprattus",
+    "habitat": "Black Sea, Mediterranean Sea, North Atlantic",
+    "diet": "Planktivore",
+    "image_examples": [],
+    "type": "fish"
+  },
+  {
+    "name": "Gilt-Head Bream",
+    "scientific_name": "Sparus aurata",
+    "habitat": "Mediterranean Sea, Eastern Atlantic",
+    "diet": "Omnivore",
+    "image_examples": [],
+    "type": "fish"
+  },
+  {
+    "name": "Hourse Mackerel",
+    "scientific_name": "Trachurus trachurus",
+    "habitat": "Eastern Atlantic, Mediterranean Sea",
+    "diet": "Carnivore",
+    "image_examples": [],
+    "type": "fish"
+  },
+  {
+    "name": "Red Mullet",
+    "scientific_name": "Mullus surmuletus",
+    "habitat": "Sandy and muddy sea floors, Mediterranean and Eastern Atlantic",
+    "diet": "Carnivore",
+    "image_examples": [],
+    "type": "fish"
+  },
+  {
+    "name": "Red Sea Bream",
+    "scientific_name": "Pagrus major",
+    "habitat": "Western Pacific, coastal waters",
+    "diet": "Carnivore",
+    "image_examples": [],
+    "type": "fish"
+  },
+  {
+    "name": "Sea Bass",
+    "scientific_name": "Dicentrarchus labrax",
+    "habitat": "Mediterranean Sea, Eastern Atlantic, coastal waters",
+    "diet": "Carnivore",
+    "image_examples": [],
+    "type": "fish"
+  },
+  {
+    "name": "Shrimp",
+    "scientific_name": "Penaeidae",
+    "habitat": "Coastal waters, estuaries, shallow seas",
+    "diet": "Omnivore",
+    "image_examples": [],
+    "type": "crustacean"
+  },
+  {
+    "name": "Striped Red Mullet",
+    "scientific_name": "Mullus surmuletus",
+    "habitat": "Mediterranean Sea, Eastern Atlantic, rocky and sandy bottoms",
+    "diet": "Carnivore",
+    "image_examples": [],
+    "type": "fish"
+  },
+  {
+    "name": "Trout",
+    "scientific_name": "Oncorhynchus mykiss",
+    "habitat": "Freshwater streams, rivers, and lakes",
+    "diet": "Carnivore",
+    "image_examples": [],
+    "type": "fish"
+  },
+  {
+    "name": "Sea Turtle",
+    "scientific_name": "Cheloniidae family",
+    "habitat": "Warm coastal waters, coral reefs, and open oceans",
+    "diet": "Omnivore",
+    "image_examples": [],
+    "type": "reptile"
+  },
+  {
+    "name": "octopus",
+    "scientific_name": "Octopus vulgaris",
+    "habitat": "Shallow tropical and temperate coastal waters, coral reefs",
+    "diet": "Carnivore",
+    "image_examples": [],
+    "type": "cephalopod"
+  },
+  {
+    "name": "barrel_jellyfish",
+    "scientific_name": "Rhizostoma pulmo",
+    "habitat": "North Atlantic, Mediterranean, and Black Sea coastal waters",
+    "diet": "Planktivore",
+    "image_examples": [],
+    "type": "jellyfish"
+  },
+  {
+    "name": "blue_jellyfish",
+    "scientific_name": "Cyanea lamarckii",
+    "habitat": "Cold and temperate Atlantic waters, North Sea",
+    "diet": "Carnivore",
+    "image_examples": [],
+    "type": "jellyfish"
+  },
+  {
+    "name": "compass_jellyfish",
+    "scientific_name": "Chrysaora hysoscella",
+    "habitat": "Eastern Atlantic and Mediterranean coastal waters",
+    "diet": "Carnivore",
+    "image_examples": [],
+    "type": "jellyfish"
+  },
+  {
+    "name": "lions_mane_jellyfish",
+    "scientific_name": "Cyanea capillata",
+    "habitat": "Cold northern Atlantic and Pacific oceans",
+    "diet": "Carnivore",
+    "image_examples": [],
+    "type": "jellyfish"
+  },
+  {
+    "name": "mauve_stinger_jellyfish",
+    "scientific_name": "Pelagia noctiluca",
+    "habitat": "Open waters of the Mediterranean and Atlantic",
+    "diet": "Carnivore",
+    "image_examples": [],
+    "type": "jellyfish"
+  },
+  {
+    "name": "Moon_jellyfish",
+    "scientific_name": "Aurelia aurita",
+    "habitat": "Temperate coastal seas worldwide, harbors, estuaries",
+    "diet": "Planktivore",
+    "image_examples": [],
+    "type": "jellyfish"
+  }
+]

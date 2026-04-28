@@ -1,0 +1,22 @@
+# FastAPI and server
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# Deep Learning and Vision
+torch>=2.0.0
+torchvision>=0.15.0
+# CLIP - Install separately: pip install git+https://github.com/openai/CLIP.git
+# (Requires git to be installed)
+
+# Image Processing
+Pillow>=10.0.0
+
+# Numerical Computing
+numpy>=1.24.0
+
+# LLM Agent Stack
+ollama>=0.1.7
+langchain>=0.2.10
+langchain-community>=0.2.10
+
